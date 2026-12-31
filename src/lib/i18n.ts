@@ -14,6 +14,7 @@ export const ui = {
     phone: "Phone",
     website: "Website",
     github: "GitHub",
+    linkedIn: "LinkedIn",
   },
   he: {
     resume: "קורות חיים - ליאור לנדר",
@@ -23,6 +24,7 @@ export const ui = {
     phone: "טלפון",
     website: "אתר",
     github: "GitHub",
+    linkedIn: "לינקדאין",
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 

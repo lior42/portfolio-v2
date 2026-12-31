@@ -7,6 +7,40 @@ import UnorderedList from "~/components/UnorderedList.astro";
 import ListItem from "~/components/ListItem.astro";
 import Layout from "~/layouts/Layout.astro";
 import ProjectLinks from "~/components/ProjectLinks.astro";
+
+const skills = {
+  Languages: [
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "PHP",
+    "C",
+    "C++",
+    "Java",
+    "C#",
+  ],
+  Backend: [
+    "Node.js",
+    "Express.js",
+    "Spring Boot",
+    "FastAPI",
+    "Microservices",
+    "tRPC",
+    "gRPC",
+  ],
+  Frontend: ["React", "Next.js", "Svelte", "jQuery", "HTML", "CSS"],
+  Databases: ["MySQL", "PostgreSQL", "MS-SQL", "MongoDB"],
+  "Tools & Platforms": [
+    "Git",
+    "GitHub",
+    "Docker",
+    "AWS",
+    "OCI",
+    "Azure DevOps",
+    "WordPress",
+    "VSCode",
+  ],
+};
 ---
 
 <Layout lang="en">
@@ -14,11 +48,12 @@ import ProjectLinks from "~/components/ProjectLinks.astro";
     <Fragment slot="first_name">Lior</Fragment>
     <Fragment slot="last_name">Lander</Fragment>
     <Fragment slot="email">liorlander@gmail.com</Fragment>
-    <Fragment slot="phone">+972 052 667 5202</Fragment>
+    <Fragment slot="phone">+972 52 667 5202</Fragment>
     {/* Add once on-air */}
     <!-- <Fragment slot="website">https://google.com</Fragment> -->
     {/* Note: account ID, not full URL */}
     <Fragment slot="github">lior42</Fragment>
+    <Fragment slot="linkedIn">https://www.linkedin.com/in/lior-lander</Fragment>
   </Heading>
 
   <main>
@@ -147,6 +182,15 @@ import ProjectLinks from "~/components/ProjectLinks.astro";
       </SubSection>
     </Section>
     <Section title="Personal Projects">
+      <SubSection title="Portfolio" sub-title="Version 2">
+        <ProjectLinks
+          git={"https://github.com/lior42/portfolio-v2"}
+          slot={"title_end"}
+        />
+        <p class="text-pretty">
+          Personal portfolio built with AstroJS and tailwind.
+        </p>
+      </SubSection>
       <SubSection title="Flag Identifier">
         <ProjectLinks
           git={"https://github.com/lior42/data_mining_final"}
@@ -165,6 +209,26 @@ import ProjectLinks from "~/components/ProjectLinks.astro";
         <p class="text-pretty">
           Personal portfolio built with Python, FastAPI, and MongoDB.
         </p>
+      </SubSection>
+    </Section>
+    <Section title="Skills">
+      <UnorderedList>
+        {Object.entries(skills).map(([key, list]) => (
+          <ListItem>
+            <strong class="font-semibold text-mist-700">{key}:</strong>{" "}
+            {list.join(", ")}.
+          </ListItem>
+        ))}
+      </UnorderedList>
+    </Section>
+    <Section title="Military Service">
+      <SubSection title="First Class Sargent" sub-title="Paralegal">
+        <Time
+          slot={"title_end"}
+          start={new Date("2013-12-01")}
+          end={new Date("2017-02-01")}
+        />
+        Distinguished Officer
       </SubSection>
     </Section>
   </main>

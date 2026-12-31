@@ -20,24 +20,56 @@ async function slotText(name: string) {
     .trim();
 }
 
-const [email, phone, website, github] = await Promise.all(
-  ["email", "phone", "website", "github"].map(slotText),
+const normHttpRegex = /^https?:\/\//;
+
+function normHttp(url: string) {
+  const removedHttp = url.replace(normHttpRegex, "");
+
+  return { noHttp: removedHttp, withHttps: `https://${removedHttp}` };
+}
+
+const [email, phone, website, github, linkedIn] = await Promise.all(
+  ["email", "phone", "website", "github", "linkedIn"].map(slotText),
 );
+
+const urls = {
+  github: github ? normHttp(`https://github.com/${github}`) : undefined,
+  website: website ? normHttp(website) : undefined,
+  linkedIn: linkedIn ? normHttp(linkedIn) : undefined,
+};
 
 const contacts = [
   { label: t.email, text: email, href: `mailto:${email}` },
   { label: t.phone, text: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
   {
     label: t.website,
-    text: website.replace(/^https?:\/\//, "").replace(/\/$/, ""),
-    href: /^https?:\/\//.test(website) ? website : `https://${website}`,
+    text: urls.website?.noHttp || "",
+    href: urls.website?.withHttps || "",
+    blank: true,
   },
   {
     label: t.github,
-    text: github && `github.com/${github}`,
-    href: `https://github.com/${github}`,
+    text: urls.github?.noHttp || "",
+    href: urls.github?.withHttps || "",
+    blank: true,
+  },
+  {
+    label: t.linkedIn,
+    text: urls.linkedIn?.noHttp || "",
+    href: urls.linkedIn?.withHttps || "",
+    blank: true,
   },
 ].filter(({ text }) => text);
+
+function getBlank(blank: boolean | undefined) {
+  if (blank) {
+    return {
+      target: "_blank",
+      rel: "noopener noreferrer",
+    };
+  }
+  return {};
+}
 ---
 
 <header
@@ -55,11 +87,11 @@ const contacts = [
     </Title>
 
     <dl class="mt-10 flex flex-wrap gap-x-12 gap-y-5 lg:mt-14 print:mt-3 print:gap-x-5 print:gap-y-0.5">
-      {contacts.map(({ label, text, href }) => (
+      {contacts.map(({ label, text, href, blank }) => (
         <div>
           <dt class="text-base text-mist-400 print:sr-only">{label}</dt>
           <dd>
-            <Link href={href} dir="ltr">
+            <Link href={href} dir="ltr" {...getBlank(blank)}>
               {text}
             </Link>
           </dd>
