@@ -5,4 +5,5 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  base: "/portfolio-v2",
 });
