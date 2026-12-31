@@ -1,0 +1,70 @@
+---
+import { cn } from "~/lib/cn";
+import { ui } from "~/lib/i18n";
+import Link from "./Link.astro";
+import Title from "./Title.astro";
+
+interface Props {
+  class?: string;
+}
+
+const t = ui[Astro.locals.lang];
+
+/** A slot's plain text, for use in link addresses. Empty when the slot is missing. */
+async function slotText(name: string) {
+  if (!Astro.slots.has(name)) return "";
+  const html = await Astro.slots.render(name);
+  return html
+    .replace(/<[^>]*>/g, "")
+    .replaceAll("&amp;", "&")
+    .trim();
+}
+
+const [email, phone, website, github] = await Promise.all(
+  ["email", "phone", "website", "github"].map(slotText),
+);
+
+const contacts = [
+  { label: t.email, text: email, href: `mailto:${email}` },
+  { label: t.phone, text: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
+  {
+    label: t.website,
+    text: website.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+    href: /^https?:\/\//.test(website) ? website : `https://${website}`,
+  },
+  {
+    label: t.github,
+    text: github && `github.com/${github}`,
+    href: `https://github.com/${github}`,
+  },
+].filter(({ text }) => text);
+---
+
+<header
+  class={cn(
+    "bg-mist-800 pt-10 pb-12 text-mist-50 lg:pt-16 lg:pb-16 print:border-b print:border-mist-400 print:bg-transparent print:pt-0 print:pb-3 print:text-black",
+    Astro.props.class,
+  )}
+>
+  <div class="page-column">
+    <Title level={1} class={"text-inherit print:text-inherit font-light"}>
+      <slot name="first_name" />{" "}
+      <span class="not-print:font-bold">
+        <slot name="last_name" />
+      </span>
+    </Title>
+
+    <dl class="mt-10 flex flex-wrap gap-x-12 gap-y-5 lg:mt-14 print:mt-3 print:gap-x-5 print:gap-y-0.5">
+      {contacts.map(({ label, text, href }) => (
+        <div>
+          <dt class="text-base text-mist-400 print:sr-only">{label}</dt>
+          <dd>
+            <Link href={href} dir="ltr">
+              {text}
+            </Link>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</header>

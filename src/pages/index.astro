@@ -1,0 +1,171 @@
+---
+import Section from "~/components/Section.astro";
+import SubSection from "~/components/SubSection.astro";
+import Heading from "~/components/Heading.astro";
+import Time from "~/components/Time.astro";
+import UnorderedList from "~/components/UnorderedList.astro";
+import ListItem from "~/components/ListItem.astro";
+import Layout from "~/layouts/Layout.astro";
+import ProjectLinks from "~/components/ProjectLinks.astro";
+---
+
+<Layout lang="en">
+  <Heading>
+    <Fragment slot="first_name">Lior</Fragment>
+    <Fragment slot="last_name">Lander</Fragment>
+    <Fragment slot="email">liorlander@gmail.com</Fragment>
+    <Fragment slot="phone">+972 052 667 5202</Fragment>
+    {/* Add once on-air */}
+    <!-- <Fragment slot="website">https://google.com</Fragment> -->
+    {/* Note: account ID, not full URL */}
+    <Fragment slot="github">lior42</Fragment>
+  </Heading>
+
+  <main>
+    <Section title="About Me">
+      <p class="text-pretty">
+        I'm a software engineer with 4.5 years of experience who loves hard
+        challenges and appreciate high quality code. I take pride in shipping
+        maintainable, performant code fast.
+      </p>
+    </Section>
+    <Section title="Experience">
+      <SubSection
+        sub-title="Software Engineer and Content Maker"
+        title="Innovate"
+      >
+        <Time start={new Date("2026-10-15")} slot="title_end" />
+        <p class="text-pretty mb-2">
+          Working on the main website's internal, creating highly dynamic and
+          interactive flexible system that interact with many sub-systems. Also
+          in charge of the coding course for children and teenagers.
+        </p>
+        <UnorderedList>
+          <ListItem>Working under highly strict requirements by law.</ListItem>
+          <ListItem>
+            <!-- think how to say this one -->
+            Developing highly interactive ThreeJS based screens with off the
+            shelf accessibility.
+          </ListItem>
+          <ListItem>
+            In charge of kids and teenagers coding content division.
+          </ListItem>
+          <ListItem>
+            60% Improvement of time to market using AI enhanced coding.
+          </ListItem>
+        </UnorderedList>
+      </SubSection>
+      <SubSection sub-title="Software Engineer" title="Label X">
+        <Time
+          start={new Date("2024-05-20")}
+          end={new Date("2025-11-13")}
+          slot="title_end"
+        />
+        <UnorderedList>
+          <ListItem>
+            Developed and maintained microservices in Node.js.
+          </ListItem>
+          <ListItem>
+            Built and maintained frontend and backend components of an internal
+            system using PHP and jQuery.
+          </ListItem>
+          <ListItem>
+            Led the migration of a legacy PHP/jQuery platform to a modern
+            Next.js and React stack, improving developer productivity, UI
+            responsiveness, and accessibility.
+          </ListItem>
+          <ListItem>
+            Established a standardized database migration process.
+          </ListItem>
+          <ListItem>
+            Proactively monitored and optimized MySQL queries and code
+            execution, achieving 90%+ speed improvements and major accuracy
+            gains on critical analytics systems.
+          </ListItem>
+          <ListItem>
+            Maintained AWS infrastructure (EC2, RDS) for production and staging
+            environments.
+          </ListItem>
+        </UnorderedList>
+      </SubSection>
+      <SubSection
+        sub-title="Software Engineer"
+        title="Kinneret Innovation Center"
+      >
+        <Time
+          start={new Date("2021-10-01")}
+          end={new Date("2024-03-01")}
+          slot="title_end"
+        />
+        <UnorderedList>
+          <ListItem>
+            Developed custom data visualization dashboards in Python and Node.js
+            for real-time sensory data insights.
+          </ListItem>
+          <ListItem>
+            Interfaced with embedded devices via standard industrial protocols
+            (PLC, Snap7).
+          </ListItem>
+          <ListItem>
+            Built a variety of WordPress extensions using PHP.
+          </ListItem>
+          <ListItem>
+            Optimized MongoDB queries, achieving a 95% improvement in query
+            performance.
+          </ListItem>
+          <ListItem>
+            Improved server-to-server communication efficiency by 90%.
+          </ListItem>
+          <ListItem>
+            Performed diagnostics and data analysis using MySQL and MS-SQL.
+          </ListItem>
+          <ListItem>
+            Maintained AWS (EC2, RDS) and Oracle Cloud Infrastructure (OCI)
+            resources, including compute, networking, and database deployments.
+          </ListItem>
+        </UnorderedList>
+      </SubSection>
+    </Section>
+    <Section title="Education">
+      <SubSection title="Professional Training" sub-title="DevOps Engineer">
+        <Time start={new Date("2026-12-01")} slot="title_end" />
+        Technion University, Israel.
+      </SubSection>
+      <SubSection title="B.Sc." sub-title="Software Engineering">
+        <Time
+          start={new Date("2017-10-01")}
+          end={new Date("2023-10-21")}
+          slot="title_end"
+        />
+        <div class="grid gap-2">
+          <p>Kinneret Academic College, Israel.</p>
+          {/* if asked: */}
+          {/* <p class="text-mist-700">
+            Average: <strong class="font-semibold">72</strong>
+          </p> */}
+        </div>
+      </SubSection>
+    </Section>
+    <Section title="Personal Projects">
+      <SubSection title="Flag Identifier">
+        <ProjectLinks
+          git={"https://github.com/lior42/data_mining_final"}
+          slot={"title_end"}
+        />
+        <p class="text-pretty">
+          AI-powered CLI tool that detects whether an image contains a flag,
+          built with Python and TensorFlow.
+        </p>
+      </SubSection>
+      <SubSection title="Portfolio Website" sub-title="Version 1">
+        <ProjectLinks
+          git={"https://github.com/lior42/portfolio"}
+          slot="title_end"
+        />
+        <p class="text-pretty">
+          Personal portfolio built with Python, FastAPI, and MongoDB.
+        </p>
+      </SubSection>
+    </Section>
+  </main>
+</Layout>

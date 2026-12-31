@@ -1,0 +1,47 @@
+---
+import { ui } from "~/lib/i18n";
+import Link from "./Link.astro";
+
+const { lang } = Astro.locals;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const other =
+  lang === "en"
+    ? ({ lang: "he", label: "עברית", href: `${base}/hebrew/` } as const)
+    : ({ lang: "en", label: "English", href: `${base}/` } as const);
+
+const control =
+  "inline-flex min-h-11 items-center rounded-md px-4 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist-50";
+const count = Astro.locals.counter++;
+const id = `print_btn_${count}`;
+---
+
+<nav class="bg-mist-800 text-mist-50 print:hidden">
+  <div class="page-column flex items-center justify-end gap-2 pt-5">
+    <Link
+      href={other.href}
+      lang={other.lang}
+      hreflang={other.lang}
+      class={control}
+      variant="settled"
+    >
+      {other.label}
+    </Link>
+    <button
+      type="button"
+      id={id}
+      class:list={[
+        control,
+        "cursor-pointer bg-mist-50 text-mist-950 hover:bg-mist-200",
+      ]}
+      data-print
+    >
+      {ui[lang].print}
+    </button>
+  </div>
+</nav>
+
+<script>
+  document
+    .querySelector("[data-print]")
+    ?.addEventListener("click", () => window.print());
+</script>

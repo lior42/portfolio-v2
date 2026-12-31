@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "~/lib/cn";
+
+interface Props extends HTMLAttributes<"a"> {
+  variant?: "primary" | "settled";
+}
+
+const { variant, class: className, ...rest } = Astro.props;
+
+const actVariant = variant || "primary";
+---
+
+<a
+  {...rest}
+  class={cn(
+    "wrap-anywhere hov-foc:text-mist-300 focus-visible:outline focus-visible:outline-mist-50 focus-visible:outline-offset-4 transition-colors inline-block",
+    actVariant === "primary" &&
+      "text-mist-50 relative print:text-mist-800 after:content-[''] after:h-px after:w-1/6 after:absolute after:-bottom-1 after:left-1/2 after:-translate-y-1/2 hov-foc:after:left-0 after:bg-mist-500 hov-foc:after:bg-mist-400 hov-foc:after:w-full after:transition-[width,background-color,left] print:after:hidden",
+    actVariant === "settled" && "text-mist-300 hov-foc:text-white",
+    className,
+  )}
+>
+  <slot />
+</a>

@@ -1,0 +1,13 @@
+---
+import { cn } from "~/lib/cn";
+
+interface Props {
+  class?: string;
+}
+---
+
+<li
+  class={cn("max-w-prose ps-1 print:max-w-none text-pretty", Astro.props.class)}
+>
+  <slot />
+</li>

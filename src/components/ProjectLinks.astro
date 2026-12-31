@@ -1,0 +1,44 @@
+---
+import InlinedLink from "~/components/InlinedLink.astro";
+import GithubLogo from "~/assets/GithubLogo.svg";
+import Play from "~/assets/Play.svg";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "~/lib/cn";
+
+interface Props extends HTMLAttributes<"div"> {
+  git: string | URL;
+  "live-demo"?: string | URL;
+}
+
+const {
+  git,
+  "live-demo": liveDemo,
+  class: className,
+  slot: _slot,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  class={cn("flex flex-wrap gap-2 print:gap-0 print:flex-col", className)}
+  {...rest}
+>
+  {liveDemo && (
+    <InlinedLink
+      href={liveDemo}
+      title={"Demo"}
+      aria-label={"Live demo"}
+      class={"not-print:size-6 after:hidden hov-foc:text-mist-500"}
+    >
+      <Play />
+    </InlinedLink>
+  )}
+  <InlinedLink
+    href={git}
+    title={"Git"}
+    aria-label={"Git repository"}
+    class={"not-print:size-6 after:hidden hov-foc:text-mist-500"}
+  >
+    <GithubLogo />
+  </InlinedLink>
+</div>

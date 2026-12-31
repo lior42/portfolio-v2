@@ -1,0 +1,28 @@
+---
+import { cn } from "~/lib/cn";
+import Title from "./Title.astro";
+
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className } = Astro.props;
+
+const count = Astro.locals.counter++;
+const id = `sect_${count}`;
+---
+
+<section
+  class={cn("page-column mt-12 lg:mt-16 print:mt-5", className)}
+  aria-labelledby={id}
+>
+  <div class="grid gap-x-8 gap-y-6 border-t border-mist-300 pt-6 lg:grid-cols-[12rem_1fr] print:block print:border-0 print:pt-0">
+    <Title level={2} class="leading-8 print:mb-2" id={id}>
+      {title}
+    </Title>
+    <div class="min-w-0 space-y-10 print:space-y-3.5">
+      <slot />
+    </div>
+  </div>
+</section>

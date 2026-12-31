@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "~/lib/cn";
+
+// note - all headings has the same attributes
+interface Props extends HTMLAttributes<"h1"> {
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+}
+
+const { class: className, level, ...rest } = Astro.props;
+const Tag = `h${level}`;
+---
+
+<Tag
+  {...rest}
+  class:list={cn(
+    "font-semibold tracking-tight print:leading-none text-mist-800 print:text-black text-balance print:break-after-avoid",
+    level === 1 && "text-5xl sm:text-6xl lg:text-7xl print:text-[26pt]",
+    level === 2 && "text-2xl sm:text-3xl print:text-[16pt] print:leading-tight",
+    level === 3 && "print:leading-snug text-xl print:text-[12pt]",
+    [1, 2, 3].includes(level) && "leading-tight",
+    [4, 5, 6].includes(level) && "leading-snug print:leading-tight",
+    [4, 5].includes(level) && "text-lg",
+    [5, 6].includes(level) && "text-mist-700",
+    className,
+  )}
+>
+  <slot />
+</Tag>

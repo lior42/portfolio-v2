@@ -1,0 +1,30 @@
+---
+import { cn } from "~/lib/cn";
+import { formatDate, ui } from "~/lib/i18n";
+
+interface Props {
+  start: Date;
+  /** Leave out for something ongoing: shows "Present" / "היום". */
+  end?: Date;
+  class?: string;
+}
+
+const { start, end, class: className } = Astro.props;
+const { lang } = Astro.locals;
+const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+---
+
+<p
+  class={cn(
+    "shrink-0 text-base text-mist-600 tabular-nums sm:whitespace-nowrap print:text-[10pt] print:whitespace-nowrap print:text-mist-800",
+    className,
+  )}
+>
+  <time datetime={isoDay(start)}>{formatDate(start, lang)}</time>
+  {" – "}
+  {end ? (
+    <time datetime={isoDay(end)}>{formatDate(end, lang)}</time>
+  ) : (
+    ui[lang].present
+  )}
+</p>

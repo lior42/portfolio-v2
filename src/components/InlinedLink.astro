@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Link from "./Link.astro";
+import { cn } from "~/lib/cn";
+
+interface Props extends HTMLAttributes<"a"> {}
+
+const { class: className, title, href, ...rest } = Astro.props;
+---
+
+<Link
+  {...rest}
+  class={cn(
+    "text-mist-700 hov-foc:text-mist-600 focus-visible:outline-mist-400 hov-foc:after:bg-mist-800 after:w-4/5 after:static inline-grid after:place-self-center",
+    className,
+  )}
+  href={href}
+  title={title}
+>
+  <div class="print:hidden">
+    <slot />
+  </div>
+  <div class="not-print:hidden">
+    <span class="text-black">{title ? `${title}: ` : ""}</span>
+    {href}
+  </div>
+</Link>

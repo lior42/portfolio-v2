@@ -1,0 +1,39 @@
+---
+import Section from "~/components/Section.astro";
+import SubSection from "~/components/SubSection.astro";
+import Heading from "~/components/Heading.astro";
+import Time from "~/components/Time.astro";
+import UnorderedList from "~/components/UnorderedList.astro";
+import ListItem from "~/components/ListItem.astro";
+import Layout from "~/layouts/Layout.astro";
+---
+
+<Layout lang="he">
+  <Heading>
+    <Fragment slot="first_name">דוגמא</Fragment>
+    <Fragment slot="last_name">דוגמא</Fragment>
+    <Fragment slot="email">example@fake-email.com</Fragment>
+    <Fragment slot="phone">+972 123 1231234</Fragment>
+    <Fragment slot="website">https://google.com</Fragment>
+    <Fragment slot="github">Example123</Fragment> {/* Note: account ID, not full URL */}
+  </Heading>
+
+  <main>
+    <Section title="ניסיון">
+      <SubSection sub-title="מתכנת" title="חברה כלשהי">
+        <Time start={new Date("2022-03-22")} end={new Date("2025-07-13")} slot="title_end" />
+        <UnorderedList>
+          <ListItem>אחראי על פיתוח המוצר הראשי</ListItem>
+          <ListItem>נציג מומחה בפגישות עם נשיא ארצות הברית</ListItem>
+          <ListItem>אחראי על המנגל באירועים של החברה</ListItem>
+        </UnorderedList>
+      </SubSection>
+    </Section>
+    <Section title="השכלה">
+      <SubSection sub-title="B.Sc." title="קולג׳ כלשהו">
+        <Time start={new Date("2016-10-11")} end={new Date("2019-10-21")} slot="title_end" />
+        מדעי המחשב
+      </SubSection>
+    </Section>
+  </main>
+</Layout>
