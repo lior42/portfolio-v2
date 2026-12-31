@@ -59,8 +59,8 @@ const skills = {
   <main>
     <Section title="קצת עליי">
       <p class="text-pretty">
-        מהנדס תוכנה עם יותר מ-4 שנות ניסיון. אוהב אתגרים מורכבים, מקפיד על
-        איכות הקוד, וגאה לספק במהירות תוכנה יעילה שקל לתחזק.
+        מהנדס תוכנה עם יותר מ-4 שנות ניסיון. אוהב אתגרים מורכבים, מקפיד על איכות
+        הקוד, וגאה לספק במהירות תוכנה יעילה שקל לתחזק.
       </p>
     </Section>
     <Section title="ניסיון תעסוקתי">
@@ -77,9 +77,7 @@ const skills = {
           <ListItem>
             קיצור זמן היציאה לשוק ב-60% באמצעות פיתוח בסיוע AI.
           </ListItem>
-          <ListItem>
-            פיתוח בהתאם לדרישות חוק מחמירות.
-          </ListItem>
+          <ListItem>פיתוח בהתאם לדרישות חוק מחמירות.</ListItem>
           <ListItem>
             הובלת תחום תוכני התכנות לילדים ולנוער, כולל קורס התכנות.
           </ListItem>
@@ -92,20 +90,18 @@ const skills = {
           slot="title_end"
         />
         <UnorderedList>
-          <ListItem>
-            פיתוח ותחזוקה של מיקרו-שירותים ב-Node.js.
-          </ListItem>
+          <ListItem>פיתוח ותחזוקה של מיקרו-שירותים ב-Node.js.</ListItem>
           <ListItem>
             פיתוח ותחזוקה של צד הלקוח וצד השרת במערכת פנימית ב-PHP וב-jQuery.
           </ListItem>
           <ListItem>
-            הובלת המעבר מפלטפורמת PHP/jQuery ותיקה ל-Next.js ול-React, תוך שיפור פרודוקטיביות הפיתוח, מהירות התגובה של הממשק והנגישות.
+            הובלת המעבר מפלטפורמת PHP/jQuery ותיקה ל-Next.js ול-React, תוך שיפור
+            פרודוקטיביות הפיתוח, מהירות התגובה של הממשק והנגישות.
           </ListItem>
+          <ListItem>הטמעת תהליך אחיד לביצוע מיגרציות במסדי הנתונים.</ListItem>
           <ListItem>
-            הטמעת תהליך אחיד לביצוע מיגרציות במסדי הנתונים.
-          </ListItem>
-          <ListItem>
-            ניטור ומיטוב של שאילתות MySQL ושל קוד המערכת, שהביאו לשיפור של יותר מ-90% במהירות ולשיפור ניכר בדיוק של מערכות אנליטיקה קריטיות.
+            ניטור ומיטוב של שאילתות MySQL ושל קוד המערכת, שהביאו לשיפור של יותר
+            מ-90% במהירות ולשיפור ניכר בדיוק של מערכות אנליטיקה קריטיות.
           </ListItem>
           <ListItem>
             תחזוקת תשתיות AWS (EC2, RDS) בסביבות הייצור וה-Staging.
@@ -120,31 +116,25 @@ const skills = {
         />
         <UnorderedList>
           <ListItem>
-            פיתוח דשבורדים ייעודיים ב-Python וב-Node.js להצגת נתוני חיישנים בזמן אמת.
+            פיתוח דשבורדים ייעודיים ב-Python וב-Node.js להצגת נתוני חיישנים בזמן
+            אמת.
           </ListItem>
           <ListItem>
             חיבור בקרים תעשייתיים משובצים (PLC) באמצעות ספריית התקשורת Snap7.
           </ListItem>
+          <ListItem>פיתוח מגוון תוספים ל-WordPress ב-PHP.</ListItem>
+          <ListItem>מיטוב שאילתות MongoDB ושיפור הביצועים שלהן ב-95%.</ListItem>
+          <ListItem>שיפור של 90% ביעילות התקשורת בין שרתים.</ListItem>
+          <ListItem>אבחון תקלות וניתוח נתונים ב-MySQL וב-MS-SQL.</ListItem>
           <ListItem>
-            פיתוח מגוון תוספים ל-WordPress ב-PHP.
-          </ListItem>
-          <ListItem>
-            מיטוב שאילתות MongoDB ושיפור הביצועים שלהן ב-95%.
-          </ListItem>
-          <ListItem>
-            שיפור של 90% ביעילות התקשורת בין שרתים.
-          </ListItem>
-          <ListItem>
-            אבחון תקלות וניתוח נתונים ב-MySQL וב-MS-SQL.
-          </ListItem>
-          <ListItem>
-            תחזוקת משאבי מחשוב, רשת ומסדי נתונים ב-AWS (EC2, RDS) וב-Oracle Cloud Infrastructure (OCI).
+            תחזוקת משאבי מחשוב, רשת ומסדי נתונים ב-AWS (EC2, RDS) וב-Oracle
+            Cloud Infrastructure (OCI).
           </ListItem>
         </UnorderedList>
       </SubSection>
     </Section>
     <Section title="השכלה">
-      <SubSection title="הכשרה מקצועית" sub-title="הנדסת DevOps">
+      <SubSection title="הכשרה מקצועית" sub-title="מהנדס DevOps">
         <Time start={new Date("2026-12-01")} slot="title_end" />
         הטכניון – מכון טכנולוגי לישראל
       </SubSection>
@@ -194,20 +184,19 @@ const skills = {
         {Object.entries(skills).map(([key, list]) => (
           <ListItem>
             <strong class="font-semibold text-mist-700">{key}:</strong>{" "}
-            {/* Keeps the order and punctuation of names like "C#" intact */}
-            <span dir="ltr">{list.join(", ")}</span>
+            <span dir="ltr">{list.join(", ")}</span>.
           </ListItem>
         ))}
       </UnorderedList>
     </Section>
     <Section title="שירות צבאי">
-      <SubSection title="סמל ראשון" sub-title="פראליגל">
+      <SubSection title="סמל ראשון" sub-title="עוזר משפטי">
         <Time
           slot={"title_end"}
           start={new Date("2013-12-01")}
           end={new Date("2017-02-01")}
         />
-        חייל מצטיין
+        מצטיין אלוף
       </SubSection>
     </Section>
   </main>
