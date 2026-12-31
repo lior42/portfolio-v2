@@ -6,33 +6,208 @@ import Time from "~/components/Time.astro";
 import UnorderedList from "~/components/UnorderedList.astro";
 import ListItem from "~/components/ListItem.astro";
 import Layout from "~/layouts/Layout.astro";
+import ProjectLinks from "~/components/ProjectLinks.astro";
+
+const skills = {
+  "שפות תכנות": [
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "PHP",
+    "C",
+    "C++",
+    "Java",
+    "C#",
+  ],
+  "צד שרת": [
+    "Node.js",
+    "Express.js",
+    "Spring Boot",
+    "FastAPI",
+    "Microservices",
+    "tRPC",
+    "gRPC",
+  ],
+  "צד לקוח": ["React", "Next.js", "Svelte", "jQuery", "HTML", "CSS"],
+  "מסדי נתונים": ["MySQL", "PostgreSQL", "MS-SQL", "MongoDB"],
+  "כלים ופלטפורמות": [
+    "Git",
+    "GitHub",
+    "Docker",
+    "AWS",
+    "OCI",
+    "Azure DevOps",
+    "WordPress",
+    "VS Code",
+  ],
+};
 ---
 
 <Layout lang="he">
   <Heading>
-    <Fragment slot="first_name">דוגמא</Fragment>
-    <Fragment slot="last_name">דוגמא</Fragment>
-    <Fragment slot="email">example@fake-email.com</Fragment>
-    <Fragment slot="phone">+972 123 1231234</Fragment>
-    <Fragment slot="website">https://google.com</Fragment>
-    <Fragment slot="github">Example123</Fragment> {/* Note: account ID, not full URL */}
+    <Fragment slot="first_name">ליאור</Fragment>
+    <Fragment slot="last_name">לנדר</Fragment>
+    <Fragment slot="email">liorlander@gmail.com</Fragment>
+    <Fragment slot="phone">+972 52 667 5202</Fragment>
+    {/* Add once on-air */}
+    <!-- <Fragment slot="website">https://google.com</Fragment> -->
+    {/* Note: account ID, not full URL */}
+    <Fragment slot="github">lior42</Fragment>
+    <Fragment slot="linkedIn">https://www.linkedin.com/in/lior-lander</Fragment>
   </Heading>
 
   <main>
-    <Section title="ניסיון">
-      <SubSection sub-title="מתכנת" title="חברה כלשהי">
-        <Time start={new Date("2022-03-22")} end={new Date("2025-07-13")} slot="title_end" />
+    <Section title="קצת עליי">
+      <p class="text-pretty">
+        מהנדס תוכנה עם יותר מ-4 שנות ניסיון. אוהב אתגרים מורכבים, מקפיד על
+        איכות הקוד, וגאה לספק במהירות תוכנה יעילה שקל לתחזק.
+      </p>
+    </Section>
+    <Section title="ניסיון תעסוקתי">
+      <SubSection sub-title="מהנדס תוכנה ומפתח תוכן" title="Innovate">
+        <Time start={new Date("2026-10-15")} slot="title_end" />
+        <p class="text-pretty mb-2">
+          פיתוח הליבה של אתר החברה: מערכת גמישה ואינטראקטיבית במיוחד, המשתלבת עם
+          תתי-מערכות רבות.
+        </p>
         <UnorderedList>
-          <ListItem>אחראי על פיתוח המוצר הראשי</ListItem>
-          <ListItem>נציג מומחה בפגישות עם נשיא ארצות הברית</ListItem>
-          <ListItem>אחראי על המנגל באירועים של החברה</ListItem>
+          <ListItem>
+            פיתוח מסכי תלת-ממד אינטראקטיביים ב-Three.js עם נגישות מובנית.
+          </ListItem>
+          <ListItem>
+            קיצור זמן היציאה לשוק ב-60% באמצעות פיתוח בסיוע AI.
+          </ListItem>
+          <ListItem>
+            פיתוח בהתאם לדרישות חוק מחמירות.
+          </ListItem>
+          <ListItem>
+            הובלת תחום תוכני התכנות לילדים ולנוער, כולל קורס התכנות.
+          </ListItem>
+        </UnorderedList>
+      </SubSection>
+      <SubSection sub-title="מהנדס תוכנה" title="Label X">
+        <Time
+          start={new Date("2024-05-20")}
+          end={new Date("2025-11-13")}
+          slot="title_end"
+        />
+        <UnorderedList>
+          <ListItem>
+            פיתוח ותחזוקה של מיקרו-שירותים ב-Node.js.
+          </ListItem>
+          <ListItem>
+            פיתוח ותחזוקה של צד הלקוח וצד השרת במערכת פנימית ב-PHP וב-jQuery.
+          </ListItem>
+          <ListItem>
+            הובלת המעבר מפלטפורמת PHP/jQuery ותיקה ל-Next.js ול-React, תוך שיפור פרודוקטיביות הפיתוח, מהירות התגובה של הממשק והנגישות.
+          </ListItem>
+          <ListItem>
+            הטמעת תהליך אחיד לביצוע מיגרציות במסדי הנתונים.
+          </ListItem>
+          <ListItem>
+            ניטור ומיטוב של שאילתות MySQL ושל קוד המערכת, שהביאו לשיפור של יותר מ-90% במהירות ולשיפור ניכר בדיוק של מערכות אנליטיקה קריטיות.
+          </ListItem>
+          <ListItem>
+            תחזוקת תשתיות AWS (EC2, RDS) בסביבות הייצור וה-Staging.
+          </ListItem>
+        </UnorderedList>
+      </SubSection>
+      <SubSection sub-title="מהנדס תוכנה" title="מרכז חדשנות כנרת">
+        <Time
+          start={new Date("2021-10-01")}
+          end={new Date("2024-03-01")}
+          slot="title_end"
+        />
+        <UnorderedList>
+          <ListItem>
+            פיתוח דשבורדים ייעודיים ב-Python וב-Node.js להצגת נתוני חיישנים בזמן אמת.
+          </ListItem>
+          <ListItem>
+            חיבור בקרים תעשייתיים משובצים (PLC) באמצעות ספריית התקשורת Snap7.
+          </ListItem>
+          <ListItem>
+            פיתוח מגוון תוספים ל-WordPress ב-PHP.
+          </ListItem>
+          <ListItem>
+            מיטוב שאילתות MongoDB ושיפור הביצועים שלהן ב-95%.
+          </ListItem>
+          <ListItem>
+            שיפור של 90% ביעילות התקשורת בין שרתים.
+          </ListItem>
+          <ListItem>
+            אבחון תקלות וניתוח נתונים ב-MySQL וב-MS-SQL.
+          </ListItem>
+          <ListItem>
+            תחזוקת משאבי מחשוב, רשת ומסדי נתונים ב-AWS (EC2, RDS) וב-Oracle Cloud Infrastructure (OCI).
+          </ListItem>
         </UnorderedList>
       </SubSection>
     </Section>
     <Section title="השכלה">
-      <SubSection sub-title="B.Sc." title="קולג׳ כלשהו">
-        <Time start={new Date("2016-10-11")} end={new Date("2019-10-21")} slot="title_end" />
-        מדעי המחשב
+      <SubSection title="הכשרה מקצועית" sub-title="הנדסת DevOps">
+        <Time start={new Date("2026-12-01")} slot="title_end" />
+        הטכניון – מכון טכנולוגי לישראל
+      </SubSection>
+      <SubSection title="B.Sc." sub-title="הנדסת תוכנה">
+        <Time
+          start={new Date("2017-10-01")}
+          end={new Date("2023-10-21")}
+          slot="title_end"
+        />
+        המכללה האקדמית כנרת
+      </SubSection>
+    </Section>
+    <Section title="פרויקטים אישיים">
+      <SubSection title="אתר תיק עבודות" sub-title="גרסה 2">
+        <ProjectLinks
+          git={"https://github.com/lior42/portfolio-v2"}
+          slot={"title_end"}
+        />
+        <p class="text-pretty">
+          אתר תיק עבודות דו-לשוני (עברית ואנגלית) שמודפס כקורות חיים בגודל A4,
+          בנוי ב-Astro וב-Tailwind CSS.
+        </p>
+      </SubSection>
+      <SubSection title="זיהוי דגלים">
+        <ProjectLinks
+          git={"https://github.com/lior42/data_mining_final"}
+          slot={"title_end"}
+        />
+        <p class="text-pretty">
+          כלי שורת פקודה מבוסס AI שמזהה אם מופיע דגל בתמונה, בנוי ב-Python
+          וב-TensorFlow.
+        </p>
+      </SubSection>
+      <SubSection title="אתר תיק עבודות" sub-title="גרסה 1">
+        <ProjectLinks
+          git={"https://github.com/lior42/portfolio"}
+          slot="title_end"
+        />
+        <p class="text-pretty">
+          הגרסה הראשונה של תיק העבודות שלי, בנויה ב-Python, ב-FastAPI
+          וב-MongoDB.
+        </p>
+      </SubSection>
+    </Section>
+    <Section title="כישורים טכניים">
+      <UnorderedList>
+        {Object.entries(skills).map(([key, list]) => (
+          <ListItem>
+            <strong class="font-semibold text-mist-700">{key}:</strong>{" "}
+            {/* Keeps the order and punctuation of names like "C#" intact */}
+            <span dir="ltr">{list.join(", ")}</span>
+          </ListItem>
+        ))}
+      </UnorderedList>
+    </Section>
+    <Section title="שירות צבאי">
+      <SubSection title="סמל ראשון" sub-title="פראליגל">
+        <Time
+          slot={"title_end"}
+          start={new Date("2013-12-01")}
+          end={new Date("2017-02-01")}
+        />
+        חייל מצטיין
       </SubSection>
     </Section>
   </main>

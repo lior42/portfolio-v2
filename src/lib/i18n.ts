@@ -15,6 +15,10 @@ export const ui = {
     website: "Website",
     github: "GitHub",
     linkedIn: "LinkedIn",
+    git: "Git",
+    gitLabel: "Git repository",
+    demo: "Demo",
+    demoLabel: "Live demo",
   },
   he: {
     resume: "קורות חיים - ליאור לנדר",
@@ -24,7 +28,11 @@ export const ui = {
     phone: "טלפון",
     website: "אתר",
     github: "GitHub",
-    linkedIn: "לינקדאין",
+    linkedIn: "LinkedIn",
+    git: "Git",
+    gitLabel: "מאגר הקוד ב-Git",
+    demo: "הדגמה",
+    demoLabel: "הדגמה חיה",
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 

@@ -4,6 +4,7 @@ import GithubLogo from "~/assets/GithubLogo.svg";
 import Play from "~/assets/Play.svg";
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "~/lib/cn";
+import { ui } from "~/lib/i18n";
 
 interface Props extends HTMLAttributes<"div"> {
   git: string | URL;
@@ -17,6 +18,8 @@ const {
   slot: _slot,
   ...rest
 } = Astro.props;
+
+const t = ui[Astro.locals.lang as keyof typeof ui];
 ---
 
 <div
@@ -26,8 +29,8 @@ const {
   {liveDemo && (
     <InlinedLink
       href={liveDemo}
-      title={"Demo"}
-      aria-label={"Live demo"}
+      title={t.demo}
+      aria-label={t.demoLabel}
       class={"not-print:size-6 after:hidden hov-foc:text-mist-500"}
     >
       <Play />
@@ -35,8 +38,8 @@ const {
   )}
   <InlinedLink
     href={git}
-    title={"Git"}
-    aria-label={"Git repository"}
+    title={t.git}
+    aria-label={t.gitLabel}
     class={"not-print:size-6 after:hidden hov-foc:text-mist-500"}
   >
     <GithubLogo />

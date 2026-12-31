@@ -22,6 +22,6 @@ const { class: className, title, href, ...rest } = Astro.props;
   </div>
   <div class="not-print:hidden">
     <span class="text-black">{title ? `${title}: ` : ""}</span>
-    {href}
+    <span dir="ltr">{href}</span>
   </div>
 </Link>

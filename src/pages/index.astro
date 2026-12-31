@@ -38,7 +38,7 @@ const skills = {
     "OCI",
     "Azure DevOps",
     "WordPress",
-    "VSCode",
+    "VS Code",
   ],
 };
 ---
@@ -59,34 +59,35 @@ const skills = {
   <main>
     <Section title="About Me">
       <p class="text-pretty">
-        I'm a software engineer with 4.5 years of experience who loves hard
-        challenges and appreciate high quality code. I take pride in shipping
-        maintainable, performant code fast.
+        I'm a software engineer with over 4 years of experience. I enjoy hard
+        problems, care about code quality, and take pride in quickly shipping
+        software that performs well and is easy to maintain.
       </p>
     </Section>
     <Section title="Experience">
       <SubSection
-        sub-title="Software Engineer and Content Maker"
+        sub-title="Software Engineer & Content Developer"
         title="Innovate"
       >
         <Time start={new Date("2026-10-15")} slot="title_end" />
         <p class="text-pretty mb-2">
-          Working on the main website's internal, creating highly dynamic and
-          interactive flexible system that interact with many sub-systems. Also
-          in charge of the coding course for children and teenagers.
+          Develop the core of the company's main website: a flexible, highly
+          interactive system that integrates with many subsystems.
         </p>
         <UnorderedList>
-          <ListItem>Working under highly strict requirements by law.</ListItem>
           <ListItem>
-            <!-- think how to say this one -->
-            Developing highly interactive ThreeJS based screens with off the
-            shelf accessibility.
+            Build highly interactive 3D screens in Three.js, with accessibility
+            built in.
           </ListItem>
           <ListItem>
-            In charge of kids and teenagers coding content division.
+            Cut time to market by 60% through AI-assisted development.
           </ListItem>
           <ListItem>
-            60% Improvement of time to market using AI enhanced coding.
+            Deliver features that comply with strict legal requirements.
+          </ListItem>
+          <ListItem>
+            Lead the coding content division for children and teenagers,
+            including its coding course.
           </ListItem>
         </UnorderedList>
       </SubSection>
@@ -101,21 +102,21 @@ const skills = {
             Developed and maintained microservices in Node.js.
           </ListItem>
           <ListItem>
-            Built and maintained frontend and backend components of an internal
-            system using PHP and jQuery.
+            Built and maintained the frontend and backend of an internal system
+            in PHP and jQuery.
           </ListItem>
           <ListItem>
-            Led the migration of a legacy PHP/jQuery platform to a modern
-            Next.js and React stack, improving developer productivity, UI
-            responsiveness, and accessibility.
+            Led the migration of a legacy PHP/jQuery platform to Next.js and
+            React, improving developer productivity, UI responsiveness, and
+            accessibility.
           </ListItem>
           <ListItem>
-            Established a standardized database migration process.
+            Introduced a standardized database migration process.
           </ListItem>
           <ListItem>
-            Proactively monitored and optimized MySQL queries and code
-            execution, achieving 90%+ speed improvements and major accuracy
-            gains on critical analytics systems.
+            Monitored and optimized MySQL queries and application code, making
+            critical analytics systems over 90% faster and significantly more
+            accurate.
           </ListItem>
           <ListItem>
             Maintained AWS infrastructure (EC2, RDS) for production and staging
@@ -134,37 +135,36 @@ const skills = {
         />
         <UnorderedList>
           <ListItem>
-            Developed custom data visualization dashboards in Python and Node.js
-            for real-time sensory data insights.
+            Developed custom dashboards in Python and Node.js for visualizing
+            real-time sensor data.
           </ListItem>
           <ListItem>
-            Interfaced with embedded devices via standard industrial protocols
-            (PLC, Snap7).
+            Integrated embedded industrial controllers (PLCs) using the Snap7
+            communication library.
           </ListItem>
           <ListItem>
-            Built a variety of WordPress extensions using PHP.
+            Built a variety of WordPress plugins in PHP.
           </ListItem>
           <ListItem>
-            Optimized MongoDB queries, achieving a 95% improvement in query
-            performance.
+            Optimized MongoDB queries, improving their performance by 95%.
           </ListItem>
           <ListItem>
             Improved server-to-server communication efficiency by 90%.
           </ListItem>
           <ListItem>
-            Performed diagnostics and data analysis using MySQL and MS-SQL.
+            Diagnosed issues and analyzed data in MySQL and MS-SQL.
           </ListItem>
           <ListItem>
-            Maintained AWS (EC2, RDS) and Oracle Cloud Infrastructure (OCI)
-            resources, including compute, networking, and database deployments.
+            Maintained compute, networking, and database resources on AWS (EC2,
+            RDS) and Oracle Cloud Infrastructure (OCI).
           </ListItem>
         </UnorderedList>
       </SubSection>
     </Section>
     <Section title="Education">
-      <SubSection title="Professional Training" sub-title="DevOps Engineer">
+      <SubSection title="Professional Training" sub-title="DevOps Engineering">
         <Time start={new Date("2026-12-01")} slot="title_end" />
-        Technion University, Israel.
+        Technion – Israel Institute of Technology
       </SubSection>
       <SubSection title="B.Sc." sub-title="Software Engineering">
         <Time
@@ -173,7 +173,7 @@ const skills = {
           slot="title_end"
         />
         <div class="grid gap-2">
-          <p>Kinneret Academic College, Israel.</p>
+          <p>Kinneret Academic College, Israel</p>
           {/* if asked: */}
           {/* <p class="text-mist-700">
             Average: <strong class="font-semibold">72</strong>
@@ -182,13 +182,14 @@ const skills = {
       </SubSection>
     </Section>
     <Section title="Personal Projects">
-      <SubSection title="Portfolio" sub-title="Version 2">
+      <SubSection title="Portfolio Website" sub-title="Version 2">
         <ProjectLinks
           git={"https://github.com/lior42/portfolio-v2"}
           slot={"title_end"}
         />
         <p class="text-pretty">
-          Personal portfolio built with AstroJS and tailwind.
+          Bilingual (English and Hebrew) portfolio website that prints as an A4
+          resume, built with Astro and Tailwind CSS.
         </p>
       </SubSection>
       <SubSection title="Flag Identifier">
@@ -197,8 +198,8 @@ const skills = {
           slot={"title_end"}
         />
         <p class="text-pretty">
-          AI-powered CLI tool that detects whether an image contains a flag,
-          built with Python and TensorFlow.
+          AI-powered command-line tool that detects whether an image contains a
+          flag, built with Python and TensorFlow.
         </p>
       </SubSection>
       <SubSection title="Portfolio Website" sub-title="Version 1">
@@ -207,7 +208,7 @@ const skills = {
           slot="title_end"
         />
         <p class="text-pretty">
-          Personal portfolio built with Python, FastAPI, and MongoDB.
+          The first version of my portfolio, built with Python, FastAPI, and MongoDB.
         </p>
       </SubSection>
     </Section>
@@ -222,13 +223,13 @@ const skills = {
       </UnorderedList>
     </Section>
     <Section title="Military Service">
-      <SubSection title="First Class Sargent" sub-title="Paralegal">
+      <SubSection title="Staff Sergeant" sub-title="Paralegal">
         <Time
           slot={"title_end"}
           start={new Date("2013-12-01")}
           end={new Date("2017-02-01")}
         />
-        Distinguished Officer
+        Recognized as an outstanding soldier
       </SubSection>
     </Section>
   </main>

@@ -19,12 +19,17 @@ const id = `sub_sect_${count}`;
 <article class={cn("print:break-inside-avoid", className)} aria-labelledby={id}>
   <header class="mb-3 flex flex-col gap-x-6 sm:flex-row sm:items-baseline sm:justify-between print:mb-1 print:flex-row print:items-baseline print:justify-between">
     <div class="min-w-0 not-print:md:flex flex-wrap gap-2">
-      <Title level={3} id={id} dir={labelDir(title, lang)}>
+      <Title
+        level={3}
+        id={id}
+        class="w-fit"
+        dir={labelDir(title, lang)}
+      >
         {title}
       </Title>
       {subTitle && (
         <p
-          class="font-semibold text-mist-600 print:text-mist-800 leading-normal"
+          class="w-fit font-semibold text-mist-600 print:text-mist-800 leading-normal"
           dir={labelDir(subTitle, lang)}
         >
           {subTitle}
