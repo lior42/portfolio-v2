@@ -20,12 +20,12 @@ async function slotText(name: string) {
     .trim();
 }
 
-const normHttpRegex = /^https?:\/\//;
-
+const normHttpRegex = /^https?:\/\/(www\.)?/;
 function normHttp(url: string) {
   const removedHttp = url.replace(normHttpRegex, "");
+  const www = url.includes("www.") ? "www." : "";
 
-  return { noHttp: removedHttp, withHttps: `https://${removedHttp}` };
+  return { noHttp: removedHttp, withHttps: `https://${www}${removedHttp}` };
 }
 
 const [email, phone, website, github, linkedIn] = await Promise.all(
@@ -86,7 +86,7 @@ function getBlank(blank: boolean | undefined) {
       </span>
     </Title>
 
-    <dl class="mt-10 flex flex-wrap gap-x-12 gap-y-5 lg:mt-14 print:mt-3 print:gap-x-5 print:gap-y-0.5">
+    <dl class="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-2 md:grid-cols-3 lg:mt-14 lg:flex lg:flex-wrap lg:justify-between lg:gap-x-6 print:mt-3 print:flex print:flex-wrap print:justify-start print:gap-x-4 print:gap-y-0.5 print:text-[9.5pt]">
       {contacts.map(({ label, text, href, blank }) => (
         <div>
           <dt class="text-base text-mist-400 print:sr-only">{label}</dt>
