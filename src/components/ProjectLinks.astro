@@ -32,6 +32,8 @@ const t = ui[Astro.locals.lang as keyof typeof ui];
       title={t.demo}
       aria-label={t.demoLabel}
       class={"not-print:size-6 after:hidden hov-foc:text-mist-500"}
+      target={"_blank"}
+      rel="noopener noreferrer"
     >
       <Play />
     </InlinedLink>
@@ -41,6 +43,8 @@ const t = ui[Astro.locals.lang as keyof typeof ui];
     title={t.git}
     aria-label={t.gitLabel}
     class={"not-print:size-6 after:hidden hov-foc:text-mist-500"}
+    target={"_blank"}
+    rel="noopener noreferrer"
   >
     <GithubLogo />
   </InlinedLink>
